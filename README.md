@@ -74,3 +74,7 @@ Debug APK 输出到 `app/build/outputs/apk/debug/app-debug.apk`。
 2. 配置提取规则（CSS / XPath / 正则）
 3. 按需开启 JS 渲染、BFS 深度与定时调度
 4. 运行后在结果页导出 CSV / JSON / Excel
+
+## 许可证
+
+本项目采用 MIT 许可证，详见 [LICENSE](LICENSE)。
