@@ -78,3 +78,7 @@ Debug APK 输出到 `app/build/outputs/apk/debug/app-debug.apk`。
 ## 许可证
 
 本项目采用 MIT 许可证，详见 [LICENSE](LICENSE)。
+
+## 发行版
+
+- 最新正式发行版：[`v1.1.1`](https://github.com/110we/CrawlerApp/releases/tag/v1.1.1)（含完整发行包与 `SHA256SUMS.txt` 校验清单）。

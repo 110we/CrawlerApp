@@ -1,0 +1,45 @@
+name: release-bundle
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag"
+        required: true
+        default: "v1.1.1"
+
+permissions:
+  contents: write
+
+jobs:
+  bundle:
+    name: 打包源码归档与 SHA256SUMS
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 打包源码归档
+        id: pack
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          if [[ "${GITHUB_EVENT_NAME}" == "workflow_dispatch" ]]; then
+            TAG="${{ github.event.inputs.tag }}"
+          fi
+          VER="${TAG#v}"
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          mkdir -p out
+          tar --exclude='./.git' --exclude='./out' --exclude='.gradle' --exclude='app/build' \
+            -czf "out/CrawlerApp-${VER}-src.tar.gz" .
+          (cd out && sha256sum "CrawlerApp-${VER}-src.tar.gz" > SHA256SUMS-src.txt)
+      - name: 附加到 Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${{ steps.pack.outputs.tag }}"
+          if gh release view "${TAG}" >/dev/null 2>&1; then
+            gh release upload "${TAG}" out/* --clobber
+          else
+            gh release create "${TAG}" out/* --title "CrawlerApp ${TAG}" --generate-notes
+          fi
